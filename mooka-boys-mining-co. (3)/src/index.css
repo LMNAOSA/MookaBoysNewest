@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  
+  --color-sandstone: #E7E1D6;
+  --color-warm-ivory: #F7F4EF;
+  --color-charcoal: #121212;
+  --color-copper: #B8734A;
+  --color-opal-accent: #4FD1C5;
+  
+  --color-blackened-steel: #1E2224;
+  --color-iron-ore: #35312D;
+  --color-survey-paper: #F2EBDD;
+  --color-outback-dust: #D8C6A4;
+  --color-weathered-jarrah: #7A5740;
+  --color-burnished-copper: #A4683D;
+  --color-oxidised-bronze: #5C6958;
+  --color-black-opal: #0F1C24;
+  --color-opal-fire: #3E7D91;
+  --color-firelight: #D89B4A;
+}
+
+:root {
+  /* Typography Scale */
+  --text-step-minus-2: 0.75rem;
+  --text-step-minus-1: 0.875rem;
+  --text-step-0: 1.125rem; /* 18px */
+  --text-step-1: 1.25rem; /* 20px */
+  --text-step-2: 1.5rem;
+  --text-step-3: 2rem;
+  --text-step-4: 2.5rem;
+  --text-step-5: 3.5rem;
+  --text-step-6: 4.5rem;
+}
+
+body {
+  background-color: var(--color-blackened-steel);
+  color: var(--color-warm-ivory);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  background: var(--color-blackened-steel); 
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-iron-ore);
+  border-radius: 3px;
+}
+
+.map-canvas-container {
+  cursor: grab;
+}
+.map-canvas-container:active {
+  cursor: grabbing;
+}
+
+/* --- TACTILE MATERIAL TEXTURES --- */
+
+/* Aged Survey Paper Texture */
+.bg-survey-texture {
+  background-color: #F2EBDD;
+  background-image: 
+    radial-gradient(rgba(184, 115, 74, 0.08) 1px, transparent 1px),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+  background-size: 24px 24px, 200px 200px;
+}
+
+/* Outback Dust Sandstone Texture */
+.bg-sandstone-texture {
+  background-color: #D8C6A4;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.07'/%3E%3C/svg%3E");
+}
+
+/* Iron Ore & Leather Dark Texture */
+.bg-iron-ore-texture {
+  background-color: #242220;
+  background-image: 
+    radial-gradient(rgba(216, 198, 164, 0.05) 1px, transparent 1px),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.09'/%3E%3C/svg%3E");
+  background-size: 32px 32px, 300px 300px;
+}
+
+/* Blackened Steel Texture */
+.bg-charcoal-texture {
+  background-color: #1E2224;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+/* Survey Map Geological Lines Overlay */
+.bg-survey-map-lines {
+  background-image: url("data:image/svg+xml,%3Csvg width='400' height='400' viewBox='0 0 400 400' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 100 Q 100 40, 200 120 T 380 80' stroke='%23D8C6A4' stroke-width='0.75' stroke-dasharray='4 2' opacity='0.15'/%3E%3Cpath d='M10 180 Q 150 120, 250 220 T 390 190' stroke='%23B8734A' stroke-width='0.75' opacity='0.15'/%3E%3Cpath d='M30 260 Q 120 320, 280 240 T 370 340' stroke='%23D8C6A4' stroke-width='0.75' stroke-dasharray='6 3' opacity='0.15'/%3E%3Ccircle cx='280' cy='180' r='60' stroke='%23D8C6A4' stroke-width='0.5' stroke-dasharray='2 2' opacity='0.15'/%3E%3C/svg%3E");
+}
+
+/* Logo filtering */
+.logo-white {
+  filter: brightness(0) invert(1);
+}
+
+/* Torn Deckle Paper Edge Divider Effect - Top (Survey Paper #F2EBDD) */
+.torn-paper-edge-top {
+  position: relative;
+}
+.torn-paper-edge-top::before {
+  content: "";
+  display: block;
+  position: absolute;
+  top: -24px;
+  left: 0;
+  width: 100%;
+  height: 25px;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 1200 30' preserveAspectRatio='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 30 L0 15 Q 30 22, 60 10 T 120 18 T 180 8 T 240 22 T 300 12 T 360 25 T 420 14 T 480 20 T 540 10 T 600 24 T 660 12 T 720 22 T 780 15 T 840 25 T 900 11 T 960 20 T 1020 8 T 1080 24 T 1140 12 L 1200 28 L 1200 30 Z' fill='%23F2EBDD'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  z-index: 10;
+}
+
+/* Torn Deckle Paper Edge Divider Effect - Bottom (Survey Paper #F2EBDD) */
+.torn-paper-edge-bottom {
+  position: relative;
+}
+.torn-paper-edge-bottom::after {
+  content: "";
+  display: block;
+  position: absolute;
+  bottom: -24px;
+  left: 0;
+  width: 100%;
+  height: 25px;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 1200 30' preserveAspectRatio='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0 L0 15 Q 30 8, 60 20 T 120 12 T 180 22 T 240 8 T 300 18 T 360 5 T 420 16 T 480 10 T 540 20 T 600 6 T 660 18 T 720 8 T 780 15 T 840 5 T 900 19 T 960 10 T 1020 22 T 1080 6 T 1140 18 L 1200 2 L 1200 0 Z' fill='%23F2EBDD'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  z-index: 10;
+}
+
+/* Torn Deckle Paper Edge - Dark Iron Ore (#242220) */
+.torn-iron-edge-top {
+  position: relative;
+}
+.torn-iron-edge-top::before {
+  content: "";
+  display: block;
+  position: absolute;
+  top: -24px;
+  left: 0;
+  width: 100%;
+  height: 25px;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 1200 30' preserveAspectRatio='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 30 L0 15 Q 30 22, 60 10 T 120 18 T 180 8 T 240 22 T 300 12 T 360 25 T 420 14 T 480 20 T 540 10 T 600 24 T 660 12 T 720 22 T 780 15 T 840 25 T 900 11 T 960 20 T 1020 8 T 1080 24 T 1140 12 L 1200 28 L 1200 30 Z' fill='%23242220'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  z-index: 10;
+}
+
+/* Rugged Physical Assay Box Borders & Shadows */
+.rugged-border {
+  border: 1px solid rgba(164, 104, 61, 0.35);
+  box-shadow: 
+    inset 0 0 20px rgba(0, 0, 0, 0.4),
+    0 8px 30px rgba(0, 0, 0, 0.5);
+}
+
+.rugged-paper-card {
+  background-color: #F7F4EF;
+  border: 1px solid rgba(30, 34, 36, 0.15);
+  box-shadow: 
+    3px 3px 0px rgba(30, 34, 36, 0.8),
+    0 10px 25px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.rugged-paper-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 
+    5px 5px 0px #A4683D,
+    0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+/* Tactile Button Press Effect */
+.tactile-btn {
+  position: relative;
+  border-bottom: 3px solid rgba(0, 0, 0, 0.4);
+  transition: all 0.15s ease;
+}
+.tactile-btn:active {
+  transform: translateY(2px);
+  border-bottom-width: 1px;
+}
+
+
+
